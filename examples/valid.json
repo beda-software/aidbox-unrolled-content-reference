@@ -1,0 +1,16 @@
+{
+  "resourceType": "PlanDefinition",
+  "status": "active",
+  "action": [
+    {
+      "title": "Header",
+      "action": [
+        {
+          "title": "Add",
+          "description": "Opens the form",
+          "textEquivalent": "Add a record"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+services:
+  database:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: aidbox
+
+  aidbox:
+    image: healthsamurai/aidboxone:2611
+    depends_on:
+      - database
+    ports:
+      - "8090:8080"
+    env_file:
+      - .env
+    environment:
+      AIDBOX_CLIENT_ID: root
+      AIDBOX_CLIENT_SECRET: secret
+      AIDBOX_ADMIN_PASSWORD: password
+      AIDBOX_PORT: 8080
+      AIDBOX_BASE_URL: http://localhost:8090
+      AIDBOX_FHIR_VERSION: 4.0.1
+      AIDBOX_FHIR_PACKAGES: hl7.fhir.r4.core#4.0.1
+      AIDBOX_FHIR_SCHEMA_VALIDATION: "true"
+      AIDBOX_CORRECT_AIDBOX_FORMAT: "true"
+      PGHOST: database
+      PGPORT: 5432
+      PGDATABASE: aidbox
+      PGUSER: postgres
+      PGPASSWORD: postgres
+
+  # Serves build/*.tgz so Aidbox can install them with $fhir-package-install
+  packages:
+    image: python:3-alpine
+    command: python -m http.server 8000 -d /packages
+    volumes:
+      - ./build:/packages:ro

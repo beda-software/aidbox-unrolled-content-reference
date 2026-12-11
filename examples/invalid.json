@@ -1,0 +1,15 @@
+{
+  "resourceType": "PlanDefinition",
+  "status": "active",
+  "action": [
+    {
+      "title": "Header",
+      "action": [
+        {
+          "description": "No title, and an unknown element",
+          "foo": 1
+        }
+      ]
+    }
+  ]
+}
